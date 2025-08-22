@@ -1,0 +1,111 @@
+<?php
+session_start();
+$email = $_SESSION['email'] ?? null;
+?>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gourmandise de Thaouas</title>
+  <link rel="stylesheet" href="g.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../g.html">Gourmandise de Thaouas</a>
+    </div>
+  </header>
+
+<?php if ($email): ?>
+  <p>Bienvenue, <?= htmlspecialchars($email) ?> !</p>
+<?php else: ?>
+  <p>Bienvenue chez Gourmandise de Thaouas !</p>
+<?php endif; ?>
+
+<!-- Le reste de ta page principale ici -->
+
+</body>
+</html>
+
+      <button id="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav id="main-nav" class="nav" aria-hidden="true">
+        <ul>
+          <li><a href="/categorie/categorie.php?category=patisserie">Patissière</a></li>
+          <li><a href="/categorie/categorie.php?category=Traiteur">Traiteur</a></li>
+          <li><a href="/categorie/categorie.php?category=gourmandise-sucree">Gourmandise sucrée</a></li>
+          <li><a href="/categorie/categorie.php?category=gourmandise-salee">Gourmandise salée</a></li>
+          <li><a href="/php/panier.php" style="font-weight:bold; text-decoration: underline;">Panier</a></li>
+          <?php if (isset($_SESSION['user_id'])): ?>
+            <li><a href="/php/profil.php">Profil</a></li>
+            <li><a href="/php/logout.php">Déconnexion</a></li>
+          <?php else: ?>
+            <li><a href="/php/login.php">Connexion</a></li>
+            <li><a href="/php/register.php">Inscription</a></li>
+          <?php endif; ?>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1 : Patissière -->
+    <section id="patissiere" class="hero">
+      <div class="container hero-inner">
+        <h1>Pâtissière artisanale</h1>
+        <p>Des gâteaux faits maison avec passion, pour toutes les occasions.</p>
+        <div class="hero-cta">
+          <a class="btn" href="produit.html">Voir nos créations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : Traiteur -->
+    <section id="traiteur" class="cards container">
+      <h2>Service Traiteur</h2>
+      <div class="card-grid">
+        <article class="card">
+          <img src="https://via.placeholder.com/400x250.png?text=Buffet+Traiteur" alt="Buffet traiteur" class="card-img">
+          <h3>Buffets et cocktails</h3>
+          <p>Organisation de buffets raffinés pour vos événements.</p>
+        </article>
+        <article class="card">
+          <img src="https://via.placeholder.com/400x250.png?text=Plats+chauds" alt="Plats chauds" class="card-img">
+          <h3>Plats chauds</h3>
+          <p>Recettes traditionnelles revisitées avec des produits frais.</p>
+        </article>
+        <article class="card">
+          <img src="https://via.placeholder.com/400x250.png?text=Plateaux+repas" alt="Plateaux repas" class="card-img">
+          <h3>Plateaux repas</h3>
+          <p>Livraison de plateaux équilibrés pour vos réunions.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : Gourmandise sucrée -->
+    <section id="gourmandise-sucree" class="container about">
+      <h2>Gourmandises sucrées</h2>
+      <p>Macarons, cupcakes, tartes, chocolats... Des douceurs pour ravir vos papilles.</p>
+    </section>
+
+    <!-- SECTION 4 : Gourmandise salée -->
+    <section id="gourmandise-salee" class="container contact">
+      <h2>Gourmandises salées</h2>
+      <p>Mini quiches, feuilletés, tapas... Idéal pour vos apéritifs et buffets.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Gourmandise de Thaouas — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script src="g.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
